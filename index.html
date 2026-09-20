@@ -799,6 +799,7 @@ h1 em{font-style:italic;color:var(--gold)}
   <button class="tool-btn" id="leaderboard-btn-global" onclick="openGlobalLeaderboard()">🏆 Scores</button>
   <a class="tool-btn" href="https://murali-chalamala.github.io/rk-mutt-french-workbook/" target="_blank" rel="noopener" style="text-decoration:none">📓 Festival Workbook</a>
   <button class="tool-btn" onclick="shareApp()">📤 Share</button>
+  <a class="tool-btn" href="vocabulary/vocabulary.html" style="text-decoration:none">📚 Vocabulary</a>
 </div>
 
 <!-- DAY SWITCHER — GROUPED DROPDOWN -->
@@ -874,6 +875,7 @@ h1 em{font-style:italic;color:var(--gold)}
       <button class="day-nav-chip day-nav-special" data-day="reviewAll" onclick="selectDay('reviewAll')">🔁<span class="day-nav-chip-sub">Review All</span></button>
       <button class="day-nav-chip day-nav-special" data-day="proLab"    onclick="selectDay('proLab')">🔬<span class="day-nav-chip-sub">Pro Lab</span></button>
       <button class="day-nav-chip day-nav-special" data-day="pdflib" onclick="selectDay('pdflib')">📄<span class="day-nav-chip-sub">PDF Books</span></button>
+      <button class="day-nav-chip day-nav-special" onclick="window.location.href='vocabulary/vocabulary.html'">📚<span class="day-nav-chip-sub">Vocabulary</span></button>
       <button class="day-nav-chip day-nav-special" data-day="about" onclick="selectDay('about')">👨‍🎓<span class="day-nav-chip-sub">About</span></button>
     </div>
 
@@ -8521,7 +8523,8 @@ if(window.speechSynthesis){
     const frVoices=voices.filter(v=>v.lang.startsWith("fr"));
     const statusEl=document.getElementById("voice-status");
     if(frVoices.length){
-      statusEl.textContent=`🎙 ${frVoices.length} French voice${frVoices.length>1?"s":""} available: ${frVoices.map(v=>v.name).join(", ")}`;
+      statusEl.textContent=`🎙 ${frVoices.length} French voice${frVoices.length>1?"s":""} available`;
+      statusEl.title=frVoices.map(v=>v.name).join(", ");
     } else {
       statusEl.textContent="⚠️ No French voices found. Install a French language pack for best results.";
     }
